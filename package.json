@@ -60,7 +60,7 @@
     "@jridgewell/trace-mapping": "^0.3.31",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "@toon-format/toon": "^4.4.0",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "cleye": "^2.7.0",
     "fuzzysort": "^4.0.2",
     "ink": "^8.0.0",
@@ -72,22 +72,22 @@
   },
   "devDependencies": {
     "@bosdev/sentra-core": "^0.1.1",
-    "@sentry/node": "^11.11.0",
-    "@types/react": "^19.3.0",
-    "@vitest/coverage-v8": "^5.1.0",
+    "@sentry/node": "^11.20.0",
+    "@types/react": "^19.3.3",
+    "@vitest/coverage-v8": "^5.1.2",
     "esbuild": "^0.28.2",
     "ink-testing-library": "^4.0.0",
-    "oxfmt": "^0.77.0",
-    "oxlint": "^1.92.0",
-    "oxlint-tsgolint": "^7.0.2006",
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0",
+    "oxlint-tsgolint": "^7.0.2009",
     "react-devtools-core": "^8.0.0",
-    "testcontainers": "^12.2.1",
+    "testcontainers": "^12.2.2",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=22.15"
   },
-  "packageManager": "pnpm@12.18.0+sha512.9d7882d5dc82147ecfc4e062aa34834e0ad0296710a1837a1115ae012127d36b7109e321ac1598a1dd0a65597681b1e99917e12ed0d749eae91187943363beb3"
+  "packageManager": "pnpm@12.24.0+sha512.5f90f50a48aa40f01dc43bd3acb528922fd899d3b909015fdb23af73bb31c578f29ceb29be9a4d6f0146adb34206aac332796043cc5024b815ef76288cbac767"
 }

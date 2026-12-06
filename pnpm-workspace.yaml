@@ -1,9 +1,9 @@
 # Supply-chain hardening — settings reference: https://pnpm.io/settings
 
-# Refuse versions published <3 days ago (direct + transitive); fails the install
+# Refuse versions published <7 days ago (direct + transitive); fails the install
 # when a range has no old-enough version. Malicious npm releases are typically
 # detected and yanked within hours.
-minimumReleaseAge: 4320 # minutes (3 days)
+minimumReleaseAge: 10080 # minutes (7 days)
 minimumReleaseAgeStrict: true
 minimumReleaseAgeExclude:
   - "@bosdev/sentra-core" # own package

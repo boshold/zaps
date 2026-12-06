@@ -252,8 +252,7 @@ class TmuxSessionBackend implements SessionBackend {
     if (!this.layout) {
       if (pane) {
         await this.options.tmux.killPane(pane);
-        const { [name]: removed, ...remaining } = this.paneMap;
-        void removed;
+        const { [name]: _removed, ...remaining } = this.paneMap;
         this.paneMap = remaining;
       }
     } else {

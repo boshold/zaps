@@ -1,58 +1,30 @@
-# Update-PR cadence only — install-time supply-chain enforcement lives in
-# pnpm-workspace.yaml (minimumReleaseAge / trustPolicy). Keep cooldowns here
-# aligned with pnpm's minimumReleaseAge (3 days) so Dependabot never proposes
-# a version pnpm then refuses to install.
 version: 2
 
-updates:
-  - package-ecosystem: "npm" # reads pnpm-lock.yaml
-    directory: "/"
+multi-ecosystem-groups:
+  dependencies:
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 10
-    cooldown:
-      default-days: 3
-      semver-major-days: 3
-      semver-minor-days: 3
-      semver-patch-days: 3
-    # First matching group wins — named groups before the catch-alls.
-    groups:
-      react-ink:
-        patterns:
-          - "react"
-          - "@types/react"
-          - "react-devtools-core"
-          - "ink"
-          - "ink-testing-library"
-          - "yoga-layout"
-      oxc:
-        patterns:
-          - "oxlint"
-          - "oxfmt"
-          - "oxlint-tsgolint"
-      vitest:
-        patterns:
-          - "vitest"
-          - "@vitest/*"
-      prod-minor-patch: # batch remaining prod deps; majors stay solo PRs
-        dependency-type: "production"
-        update-types:
-          - "minor"
-          - "patch"
-      dev-minor-patch:
-        dependency-type: "development"
-        update-types:
-          - "minor"
-          - "patch"
+    open-pull-requests-limit: 1
 
-  # Keeps the SHA pins in workflows current.
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    multi-ecosystem-group: "dependencies"
+    patterns: ["*"]
+    cooldown:
+      default-days: 7
+    groups:
+      npm-security:
+        applies-to: "security-updates"
+        patterns: ["*"]
+
   - package-ecosystem: "github-actions"
     directory: "/"
-    schedule:
-      interval: "weekly"
+    multi-ecosystem-group: "dependencies"
+    patterns: ["*"]
     cooldown:
-      default-days: 3
+      default-days: 7
     groups:
-      github-actions:
-        patterns:
-          - "*"
+      actions-security:
+        applies-to: "security-updates"
+        patterns: ["*"]
